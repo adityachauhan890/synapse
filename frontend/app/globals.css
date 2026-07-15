@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 0 0% 4%;
+    --card: 0 0% 97%;
+    --card-foreground: 0 0% 4%;
+    --border: 0 0% 88%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 239 84% 67%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 71% 45%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 96%;
+    --border: 0 0% 12%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 50%;
+    --accent: 239 84% 67%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 71% 45%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground;
+}
+
+/* ReactFlow overrides */
+.react-flow__renderer {
+  background: transparent !important;
+}
+
+.react-flow__background {
+  background: transparent !important;
+}
+
+/* Prose / Markdown styles */
+.prose {
+  @apply text-foreground;
+  line-height: 1.75;
+}
+
+.prose h1 {
+  @apply text-2xl font-bold mt-8 mb-4 text-foreground;
+}
+
+.prose h2 {
+  @apply text-xl font-semibold mt-6 mb-3 text-foreground border-b border-border pb-2;
+}
+
+.prose h3 {
+  @apply text-lg font-semibold mt-4 mb-2 text-foreground;
+}
+
+.prose p {
+  @apply mb-4;
+  color: hsl(var(--foreground) / 0.9);
+}
+
+.prose ul {
+  @apply list-disc pl-6 mb-4 space-y-1;
+}
+
+.prose ol {
+  @apply list-decimal pl-6 mb-4 space-y-1;
+}
+
+.prose li {
+  color: hsl(var(--foreground) / 0.9);
+}
+
+.prose strong {
+  @apply font-semibold text-foreground;
+}
+
+.prose code {
+  @apply font-mono text-sm bg-muted px-1.5 py-0.5 rounded text-accent;
+}
+
+.prose pre {
+  @apply bg-muted rounded-lg p-4 mb-4 overflow-x-auto;
+}
+
+.prose pre code {
+  @apply bg-transparent p-0;
+}
+
+.prose blockquote {
+  @apply border-l-2 border-accent pl-4 italic text-muted-foreground my-4;
+}
+
+.prose table {
+  @apply w-full border-collapse mb-4 text-sm;
+}
+
+.prose th {
+  @apply border border-border bg-muted px-3 py-2 text-left font-semibold;
+}
+
+.prose td {
+  @apply border border-border px-3 py-2;
+}
+
+.prose a {
+  @apply text-accent hover:underline;
+}
+
+.prose sup {
+  @apply text-accent text-xs font-semibold;
+}
+
+/* Agent node glow styles */
+.agent-node-active {
+  box-shadow: 0 0 20px hsl(var(--accent) / 0.3), 0 0 40px hsl(var(--accent) / 0.1);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.agent-node-complete {
+  box-shadow: 0 0 12px hsl(var(--success) / 0.2);
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 hsl(var(--accent) / 0.4), 0 0 20px hsl(var(--accent) / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 8px hsl(var(--accent) / 0), 0 0 30px hsl(var(--accent) / 0.3);
+  }
+}

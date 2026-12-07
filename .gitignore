@@ -30,7 +30,6 @@ qdrant_storage/
 
 # Models cache (sentence-transformers)
 .cache/
-models/
 
 # Logs
 *.log

@@ -11,6 +11,7 @@ import ReactFlow, {
   useNodesState,
   useEdgesState,
   MarkerType,
+  OnInit,
 } from "reactflow";
 import "reactflow/dist/style.css";
 import { AgentState } from "@/lib/types";
@@ -264,11 +265,11 @@ export function AgentGraph({ agents, activeEdge }: AgentGraphProps) {
     setEdges(buildEdges(activeEdge));
   }, [activeEdge, setEdges]);
 
-  const onInit = useCallback(
-    (instance: { fitView: (opts: unknown) => void }) => {
-      instance.fitView({ padding: 0.3, duration: 300 });
-    },
-    []
+  const onInit: OnInit = useCallback(
+   (instance) => {
+    instance.fitView({ padding: 0.3, duration: 300 });
+   },
+   []
   );
 
   return (
